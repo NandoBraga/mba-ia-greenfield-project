@@ -1,0 +1,10 @@
+[mcp_servers.context7]
+command = "docker"
+args = ["exec", "-i", "nestjs-project-nestjs-api-1", "npx", "-y", "@upstash/context7-mcp"]
+
+[mcp_servers.postgres]
+command = "docker"
+args = ["exec", "-i", "nestjs-project-nestjs-api-1", "npx", "-y", "@modelcontextprotocol/server-postgres", "postgresql://streamtube:streamtube@db:5432/streamtube"]
+
+[mcp_servers.figma]
+url = "http://127.0.0.1:3845/mcp"

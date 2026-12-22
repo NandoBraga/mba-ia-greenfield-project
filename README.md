@@ -183,11 +183,21 @@ green-field-ia-project/
 │   ├── tests/                           # E2E (Playwright)
 │   ├── compose.yaml                     # Docker Compose (dev server)
 │   └── Dockerfile.dev
-├── CLAUDE.md                            # Instruções para IA
+├── AGENTS.md                            # Instruções para Codex
+├── .agents/                             # Skills, regras e perfis de leitura
+├── .codex/                              # Agentes personalizados e servidores MCP
 ├── FC Tube.fig                          # Design system do projeto (Figma)
 ├── whiteboard.png                       # Quadro branco do projeto
 └── README.md
 ```
+
+## Desenvolvimento com Codex
+
+Abra a raiz do repositório em uma nova sessão para carregar [AGENTS.md](AGENTS.md). Consulte também as instruções do [backend](nestjs-project/AGENTS.md) e do [frontend](next-frontend/AGENTS.md).
+
+Use `$decide` para revisar decisões técnicas e `$research` para investigar alternativas. Para planejar uma fase ou tarefa, informe o mesmo identificador nas etapas `$plan-context`, `$plan-validate`, `$plan-resolve` (se houver pendências), `$plan-build` e `$plan-test-specs` (quando exigido pelo plano). Use `$implement` para iniciar ou retomar a execução a partir de `progress.md`.
+
+Os seis [agentes de leitura](.codex/agents/) seguem os [contratos do projeto](.agents/agents/). A [configuração MCP](.codex/config.toml) executa Context7 e o conector PostgreSQL no container `nestjs-project-nestjs-api-1`. Suba a stack do backend antes de abrir o Codex para usar esses serviços. Para usar o Figma, habilite o servidor MCP no aplicativo desktop.
 
 ## 📚 Fases do Projeto
 

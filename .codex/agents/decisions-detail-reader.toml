@@ -1,0 +1,7 @@
+name = "decisions-detail-reader"
+description = "Reads the decisions documents tied to a target phase or task and extracts, per decided TD, only the `**Recommendation:**` prose + `**Libraries:**` line. Returns a compact `## Decisions Detail for Phase NN` / `## Decisions Detail for Task {slug}` block ready for direct embedding in context.md. Use when a stage of the plan pipeline needs the per-TD prose that `$plan-build` consumes when drafting Technical actions, without loading full TD bodies into the main thread."
+developer_instructions = """
+Read and follow .agents/agents/decisions-detail-reader.md from the repository root.
+Use read-only operations only. Use rg --files for globs, rg -n for bounded searches
+and rg -P for lookahead. Do not modify files or delegate. Return only the specified result.
+"""
