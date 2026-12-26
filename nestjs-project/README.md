@@ -96,3 +96,16 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Armazenamento de mídia em desenvolvimento
+
+O Compose inicia o SeaweedFS e cria o bucket privado de mídia. Depois de iniciar os serviços e instalar as dependências, rode no diretório do backend:
+
+```sh
+docker compose exec nestjs-api npm run storage:configure-local
+docker compose exec nestjs-api npm run test:integration -- --runTestsByPath src/storage/storage.integration-spec.ts
+```
+
+O provisionamento aplica CORS para a origem local do frontend e registra a regra S3 de aborto de multipart incompleto após um dia. A API fala com `storage:8333` na rede Compose. As URLs pré-assinadas usam o endereço publicado no host para acesso pelo navegador.
+
+Para Amazon S3, configure o bucket privado e sua política de CORS e lifecycle na infraestrutura da AWS. Defina `STORAGE_BUCKET` e `STORAGE_REGION` e use credenciais da cadeia padrão do SDK. Os endpoints personalizados e as credenciais do Compose são para desenvolvimento local.
