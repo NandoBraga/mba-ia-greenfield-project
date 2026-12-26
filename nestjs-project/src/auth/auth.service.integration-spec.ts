@@ -34,6 +34,10 @@ import {
 
 const ALL_ENTITIES = [User, Channel, RefreshToken, VerificationToken];
 
+// This suite initializes a real Nest + PostgreSQL module and needs more than
+// Jest's 5s hook default on a cold container.
+jest.setTimeout(30_000);
+
 async function createAuthTestModule(): Promise<TestingModule> {
   const ds = createTestDataSource(ALL_ENTITIES);
   return Test.createTestingModule({
@@ -105,7 +109,9 @@ describe('AuthService — register (integration)', () => {
   });
 
   afterAll(async () => {
-    await dataSource.destroy();
+    if (dataSource?.isInitialized) {
+      await dataSource.destroy();
+    }
   });
 
   beforeEach(async () => {
