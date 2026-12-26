@@ -7,7 +7,16 @@ services:
       - 3000:3000
     volumes:
       - .:/home/node/app
+    environment:
+      STORAGE_ENDPOINT: http://storage:8333
+      STORAGE_BROWSER_ENDPOINT: http://localhost:8333
+      STORAGE_BROWSER_ORIGIN: http://localhost:3001
+      STORAGE_BUCKET: streamtube-media
+      STORAGE_ACCESS_KEY_ID: streamtube-local
+      STORAGE_SECRET_ACCESS_KEY: streamtube-local-dev-only
     depends_on:
+      storage:
+        condition: service_started
       db:
         condition: service_healthy
       mailpit:
@@ -33,4 +42,16 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - storage-data:/data
+    environment:
+      AWS_ACCESS_KEY_ID: streamtube-local
+      AWS_SECRET_ACCESS_KEY: streamtube-local-dev-only
+      S3_BUCKET: streamtube-media
 
+volumes:
+  storage-data:

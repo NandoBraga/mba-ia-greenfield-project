@@ -1,0 +1,74 @@
+# phase-03-upload-processing — Progress
+
+**Status:** in_progress
+**SIs:** 6/11 completed
+
+### SI-03.1 — Provisionar armazenamento privado
+- **Status:** completed
+- **Tests:** 2 testes de integração locais passaram. TypeScript e lint dos arquivos alterados passaram.
+- **Observations:**
+  - SeaweedFS 4.59 passou na prova local de CORS, multipart, ETag, Range, acesso privado e cancelamento.
+  - Prova contra Amazon S3 adiada por decisão do usuário. Executar posteriormente com bucket de teste autorizado.
+
+
+### SI-03.2 — Persistir vídeos e sessões
+- **Status:** completed
+- **Tests:** 5 testes de integração locais passaram.
+- **Observations:**
+  - Entidades `Video` e `VideoUploadSession` persistem identidade, estados de publicação/processamento, metadados e chaves de armazenamento.
+  - Migração e restrições cobrem associação ao canal, tamanho declarado, idempotência por canal, uma sessão ativa por vídeo e expiração permitindo nova tentativa.
+
+### SI-03.3 — Provar enfileiramento transacional
+- **Status:** completed
+- **Tests:** 3 testes de integração locais passaram; TypeScript compilou sem erros.
+- **Observations:**
+  - `pg-boss` 10 foi escolhido por compatibilidade CommonJS com o Jest e o runtime atual.
+  - A transição para `queued` e o job `video.process` usam o mesmo contexto transacional; rollback remove ambos.
+  - Deduplicação usa chave singleton por vídeo e sessão, com retry limitado a 3 tentativas.
+
+### SI-03.4 — Gerenciar início, retomada e cancelamento
+- **Status:** completed
+- **Tests:** 5 testes unitários e de integração passaram; TypeScript compilou sem erros.
+- **Observations:**
+  - O início é idempotente por canal e chave, com vínculo obrigatório ao vídeo e autorização do canal.
+  - Retomada lista partes e emite URLs assinadas; expiração e cancelamento abortam o multipart e preservam o rascunho.
+
+### SI-03.5 — Concluir upload e reconciliar falhas
+- **Status:** completed
+- **Tests:** 5 testes unitários e de integração passaram; TypeScript compilou sem erros.
+- **Observations:**
+  - A conclusão valida ETag e soma dos tamanhos antes de confirmar o multipart.
+  - A sessão, a chave original e o job de processamento são persistidos em uma transação; repetição após conclusão é idempotente.
+
+### SI-03.6 — Processar mídia no worker
+- **Status:** completed
+- **Tests:** 2 testes de integração locais passaram; TypeScript compilou sem erros.
+- **Observations:**
+  - Worker separado encapsula download temporário, `ffprobe`, geração de MP4 H.264/AAC, thumbnail e atualização para `ready`.
+  - Falhas terminais marcam `failed` e o diretório temporário é removido no bloco de limpeza.
+
+### SI-03.7 — Autorizar consulta e entrega de mídia
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.8 — Expor API de controle de upload
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.9 — Expor API de consulta e mídia
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.10 — Integrar contratos tipados ao BFF
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
+### SI-03.11 — Demonstrar o fluxo e medir o impacto (cross-layer)
+- **Status:** pending
+- **Tests:** pending
+- **Observations:** none
+
