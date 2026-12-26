@@ -1,7 +1,7 @@
 # phase-03-upload-processing — Progress
 
 **Status:** in_progress
-**SIs:** 9/11 completed
+**SIs:** 10/11 completed
 
 ### SI-03.1 — Provisionar armazenamento privado
 - **Status:** completed
@@ -67,9 +67,10 @@
   - API autenticada expõe consulta por UUID, playback, thumbnail e download com URLs temporárias.
 
 ### SI-03.10 — Integrar contratos tipados ao BFF
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** OpenAPI regenerado; TypeScript do frontend passou; lint passou sem erros (3 warnings preexistentes).
+- **Observations:**
+  - BFF same-origin encaminha controle de upload e consulta de mídia usando sessão e tipos gerados do OpenAPI.
 
 ### SI-03.11 — Demonstrar o fluxo e medir o impacto (cross-layer)
 - **Status:** pending
