@@ -7,10 +7,11 @@ import { VideoUploadSessionService } from './video-upload-session.service';
 import { StorageModule } from '../storage/storage.module';
 import { VideoUploadCompletionService } from './video-upload-completion.service';
 import { VideoWorkerService } from './video-worker.service';
+import { VideoMediaService } from './video-media.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Video, VideoUploadSession]), StorageModule],
-  providers: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService],
-  exports: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService],
+  providers: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService, VideoMediaService],
+  exports: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService, VideoMediaService],
 })
 export class VideosModule {}

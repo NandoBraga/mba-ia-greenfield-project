@@ -1,7 +1,7 @@
 # phase-03-upload-processing — Progress
 
 **Status:** in_progress
-**SIs:** 6/11 completed
+**SIs:** 7/11 completed
 
 ### SI-03.1 — Provisionar armazenamento privado
 - **Status:** completed
@@ -48,9 +48,11 @@
   - Falhas terminais marcam `failed` e o diretório temporário é removido no bloco de limpeza.
 
 ### SI-03.7 — Autorizar consulta e entrega de mídia
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** 5 testes unitários e de integração passaram; TypeScript compilou sem erros.
+- **Observations:**
+  - Consulta e URLs assinadas exigem o canal proprietário e ocultam rascunhos ou mídia ainda não pronta.
+  - Playback aceita encaminhamento de `Range`; download do original usa disposição de anexo.
 
 ### SI-03.8 — Expor API de controle de upload
 - **Status:** pending
