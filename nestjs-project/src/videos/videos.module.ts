@@ -10,11 +10,12 @@ import { VideoWorkerService } from './video-worker.service';
 import { VideoMediaService } from './video-media.service';
 import { VideoUploadController } from './video-upload.controller';
 import { Channel } from '../channels/entities/channel.entity';
+import { VideoMediaController } from './video-media.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Video, VideoUploadSession, Channel]), StorageModule],
   providers: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService, VideoMediaService],
   exports: [VideoQueueService, VideoUploadSessionService, VideoUploadCompletionService, VideoWorkerService, VideoMediaService],
-  controllers: [VideoUploadController],
+  controllers: [VideoUploadController, VideoMediaController],
 })
 export class VideosModule {}

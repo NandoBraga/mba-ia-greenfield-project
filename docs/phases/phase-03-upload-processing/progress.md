@@ -1,7 +1,7 @@
 # phase-03-upload-processing — Progress
 
 **Status:** in_progress
-**SIs:** 8/11 completed
+**SIs:** 9/11 completed
 
 ### SI-03.1 — Provisionar armazenamento privado
 - **Status:** completed
@@ -61,9 +61,10 @@
   - Controller autenticado expõe início, retomada, partes, assinatura, conclusão (202) e cancelamento (204), vinculando cada operação ao canal do usuário.
 
 ### SI-03.9 — Expor API de consulta e mídia
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** TypeScript compilou sem erros; controller de mídia registrado.
+- **Observations:**
+  - API autenticada expõe consulta por UUID, playback, thumbnail e download com URLs temporárias.
 
 ### SI-03.10 — Integrar contratos tipados ao BFF
 - **Status:** pending
