@@ -1,7 +1,7 @@
 # phase-03-upload-processing — Progress
 
 **Status:** in_progress
-**SIs:** 7/11 completed
+**SIs:** 8/11 completed
 
 ### SI-03.1 — Provisionar armazenamento privado
 - **Status:** completed
@@ -55,9 +55,10 @@
   - Playback aceita encaminhamento de `Range`; download do original usa disposição de anexo.
 
 ### SI-03.8 — Expor API de controle de upload
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** TypeScript compilou sem erros; contratos HTTP registrados no controller.
+- **Observations:**
+  - Controller autenticado expõe início, retomada, partes, assinatura, conclusão (202) e cancelamento (204), vinculando cada operação ao canal do usuário.
 
 ### SI-03.9 — Expor API de consulta e mídia
 - **Status:** pending
