@@ -31,7 +31,7 @@ export class VideoWorkerService {
       const object = await this.storage.getObject(video.original_object_key);
       if (!object.Body) throw new Error('Original body is unavailable');
       await writeFile(input, Buffer.from(await object.Body.transformToByteArray()));
-      const probe = await this.run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration:format_name', '-of', 'json', input]);
+      const probe = await this.run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration,format_name', '-of', 'json', input]);
       const metadata = JSON.parse(probe.stdout) as { format?: { duration?: string; format_name?: string } };
       await this.run('ffmpeg', ['-y', '-i', input, '-c:v', 'libx264', '-c:a', 'aac', '-movflags', '+faststart', output]);
       await this.run('ffmpeg', ['-y', '-ss', '00:00:01', '-i', input, '-frames:v', '1', thumbnail]);
