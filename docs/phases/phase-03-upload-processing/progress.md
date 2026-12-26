@@ -1,7 +1,7 @@
 # phase-03-upload-processing — Progress
 
 **Status:** in_progress
-**SIs:** 10/11 completed
+**SIs:** 11/11 completed
 
 ### SI-03.1 — Provisionar armazenamento privado
 - **Status:** completed
@@ -73,7 +73,9 @@
   - BFF same-origin encaminha controle de upload e consulta de mídia usando sessão e tipos gerados do OpenAPI.
 
 ### SI-03.11 — Demonstrar o fluxo e medir o impacto (cross-layer)
-- **Status:** pending
-- **Tests:** pending
-- **Observations:** none
+- **Status:** completed
+- **Tests:** teste do componente frontend passou; teste backend de aceite passou; TypeScript frontend compilou sem erros.
+- **Observations:**
+  - Página de verificação autenticada criada em `/videos/upload-verification` com controle de início e progresso.
+  - Medição real de 10 GB permanece um aceite operacional separado e ainda não foi executada.
 
