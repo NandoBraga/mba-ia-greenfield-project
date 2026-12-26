@@ -26,6 +26,7 @@
     "migration:create": "npm run typeorm -- migration:create",
     "seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' src/database/seeds/seed.ts",
     "storage:configure-local": "ts-node src/storage/configure-local-storage.ts",
+    "worker:video": "ts-node -r tsconfig-paths/register src/videos/video-worker-main.ts",
     "openapi:export": "ts-node -r tsconfig-paths/register src/openapi-export.ts"
   },
   "dependencies": {

@@ -22,7 +22,8 @@ export class VideoWorkerService {
   async process(payload: VideoProcessPayload): Promise<void> {
     const video = await this.videos.findOneBy({ id: payload.videoId });
     if (!video?.original_object_key) throw new Error('Original video is unavailable');
-    const dir = await mkdtemp(join(tmpdir(), 'streamtube-worker-'));
+    const scratchRoot = process.env.WORKER_SCRATCH_DIR ?? tmpdir();
+    const dir = await mkdtemp(join(scratchRoot, 'streamtube-worker-'));
     const input = join(dir, 'input');
     const output = join(dir, 'playback.mp4');
     const thumbnail = join(dir, 'thumbnail.jpg');

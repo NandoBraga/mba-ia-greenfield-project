@@ -22,6 +22,26 @@ services:
       mailpit:
         condition: service_started
 
+  video-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: npm run worker:video
+    volumes:
+      - .:/home/node/app
+      - worker-scratch:/tmp/streamtube-worker
+    environment:
+      STORAGE_ENDPOINT: http://storage:8333
+      STORAGE_BUCKET: streamtube-media
+      STORAGE_ACCESS_KEY_ID: streamtube-local
+      STORAGE_SECRET_ACCESS_KEY: streamtube-local-dev-only
+      WORKER_SCRATCH_DIR: /tmp/streamtube-worker
+    depends_on:
+      storage:
+        condition: service_started
+      db:
+        condition: service_healthy
+
   db:
     image: postgres:17
     ports:
@@ -55,3 +75,4 @@ services:
 
 volumes:
   storage-data:
+  worker-scratch:

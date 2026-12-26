@@ -74,6 +74,12 @@ export class VideoQueueService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
+  async work(handler: (payload: VideoProcessPayload) => Promise<void>): Promise<string> {
+    return this.boss.work<VideoProcessPayload>(VIDEO_PROCESS_QUEUE, { batchSize: 1 }, async (jobs) => {
+      for (const job of jobs) await handler(job.data);
+    });
+  }
+
   async deleteAllJobs(): Promise<number | null> {
     const jobs = await this.boss.fetch(VIDEO_PROCESS_QUEUE);
     await Promise.all(jobs.map((job) => this.boss.deleteJob(VIDEO_PROCESS_QUEUE, job.id)));
