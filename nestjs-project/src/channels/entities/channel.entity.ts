@@ -4,13 +4,17 @@ import {
   Entity,
   JoinColumn,
   OneToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Video } from '../../videos/video.entity';
 import { User } from '../../users/entities/user.entity';
 
 @Entity('channels')
 export class Channel {
+  @OneToMany(() => Video, (video) => video.channel)
+  videos: Video[];
   @PrimaryGeneratedColumn('uuid')
   id: string;
 

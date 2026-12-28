@@ -55,3 +55,9 @@ export type RefreshTokenPair =
 // Shared error envelope (all auth 4xx responses)
 export type ApiErrorEnvelope =
   paths["/auth/register"]["post"]["responses"][400]["content"]["application/json"];
+
+export interface StartUploadDto { videoId: string; idempotencyKey: string; declaredSizeBytes: number; contentType: string; expiresInSeconds?: number; }
+export interface StartUploadResponse { id: string; videoId: string; objectKey: string; uploadId: string; status: string; expiresAt: string; }
+export type UploadSessionResponse = StartUploadResponse;
+export interface CompleteUploadDto { parts: Array<{ partNumber: number; etag: string }>; }
+export interface VideoMediaResponse { id: string; status: string; durationMs: string | null; metadata: Record<string, unknown> | null; }

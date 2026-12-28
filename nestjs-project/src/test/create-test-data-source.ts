@@ -1,3 +1,6 @@
+import { Channel } from '../channels/entities/channel.entity';
+import { Video } from '../videos/video.entity';
+import { VideoUploadSession } from '../videos/video-upload-session.entity';
 import { DataSource, EntitySchema, MigrationInterface } from 'typeorm';
 
 interface TestDataSourceOptions {
@@ -17,13 +20,19 @@ export function createTestDataSource(
     username: process.env.DB_USERNAME ?? 'streamtube',
     password: process.env.DB_PASSWORD ?? 'streamtube',
     database: process.env.DB_DATABASE ?? 'streamtube',
-    entities,
+    entities: entities.includes(Channel)
+      ? [...entities, Video, VideoUploadSession]
+      : entities,
     synchronize,
     ...(migrations !== undefined && { migrations, migrationsRun: false }),
   });
 }
 
 export async function cleanAllTables(dataSource: DataSource): Promise<void> {
+  if (dataSource.options.synchronize) {
+    await dataSource.query('DELETE FROM "video_upload_sessions"');
+    await dataSource.query('DELETE FROM "videos"');
+  }
   await dataSource.query('DELETE FROM "refresh_tokens"');
   await dataSource.query('DELETE FROM "verification_tokens"');
   await dataSource.query('DELETE FROM "channels"');

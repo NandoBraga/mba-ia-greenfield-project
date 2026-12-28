@@ -20,5 +20,12 @@ export const envValidationSchema = Joi.object({
   MAIL_HOST: Joi.string().default('mailpit'),
   MAIL_PORT: Joi.number().default(1025),
   MAIL_FROM: Joi.string().default('"StreamTube" <noreply@streamtube.com>'),
+  STORAGE_BUCKET: Joi.string().default('streamtube-media'),
+  STORAGE_REGION: Joi.string().default('us-east-1'),
+  STORAGE_ENDPOINT: Joi.string().uri({ scheme: ['http', 'https'] }),
+  STORAGE_BROWSER_ENDPOINT: Joi.string().uri({ scheme: ['http', 'https'] }),
+  STORAGE_BROWSER_ORIGIN: Joi.string().uri({ scheme: ['http', 'https'] }),
+  STORAGE_ACCESS_KEY_ID: Joi.string(),
+  STORAGE_SECRET_ACCESS_KEY: Joi.string(),
   SWAGGER_ENABLED: Joi.string().valid('true', 'false').default('false'),
-});
+}).and('STORAGE_ACCESS_KEY_ID', 'STORAGE_SECRET_ACCESS_KEY');
